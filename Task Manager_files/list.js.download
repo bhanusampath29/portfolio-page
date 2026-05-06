@@ -1,0 +1,106 @@
+
+let tasks = [];
+
+function addTask() {
+
+    let name = document.getElementById("nameInput").value;
+    let age = document.getElementById("ageInput").value;
+    let email = document.getElementById("emailInput").value;
+
+    if (name === "" || age === "" || !email.includes("@gmail.com")) {
+        alert("Enter all details");
+        return;
+    }
+
+    let person = {
+        name: name,
+        age: age,
+        email: email
+    };
+
+    tasks.push(person);
+    saveTasks();
+    displayTasks();
+
+    document.getElementById("nameInput").value = "";
+    document.getElementById("ageInput").value = "";
+    document.getElementById("emailInput").value = "";
+}
+
+function displayTasks() {
+    let list = document.getElementById("NameList");
+    list.innerHTML = "";
+
+    tasks.forEach(function (task, index) {
+
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${task.name}</td>
+            <td>${task.age}</td>
+            <td>${task.email}</td>
+            <td>
+                <button onclick="removeTask(${index})">X</button>
+            </td>
+        `;
+
+        list.appendChild(row);
+    });
+}
+
+function removeTask(index) {
+    tasks.splice(index, 1);
+    saveTasks();
+    displayTasks();
+}
+
+function clearAll() {
+    tasks = [];
+    localStorage.removeItem("tasks");
+    displayTasks();
+}
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function loadTasks() {
+    let saved = localStorage.getItem("tasks");
+    if (saved) {
+        tasks = JSON.parse(saved);
+    }
+    displayTasks();
+}
+
+function filterTasks() {
+    let search = document.getElementById("searchInput").value.toLowerCase();
+
+    let list = document.getElementById("NameList");
+    list.innerHTML = "";
+
+    let filtered = tasks.filter(function (task) {
+        return (
+            task.name.toLowerCase().includes(search) ||
+            task.email.toLowerCase().includes(search) ||
+            task.age.toString().includes(search)
+        );
+    });
+
+    filtered.forEach(function (task) {
+
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${task.name}</td>
+            <td>${task.age}</td>
+            <td>${task.email}</td>
+            <td>
+                <button onclick="removeTask(${tasks.indexOf(task)})">X</button>
+            </td>
+        `;
+
+        list.appendChild(row);
+    });
+}
+
+window.onload = loadTasks;

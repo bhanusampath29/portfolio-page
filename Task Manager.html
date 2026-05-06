@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    
+    <title>Task Manager</title>
+<link rel="stylesheet" href="./Task Manager_files/style.css"></head>
+
+<body>
+    <div class="todo">
+
+        <h2>Enter Details</h2>
+
+        <input type="text" id="nameInput" placeholder="Enter Name">
+        <input type="number" id="ageInput" placeholder="Enter Age">
+        <input type="email" id="emailInput" placeholder="Enter Email">
+
+        <br><br>
+
+        <button onclick="addTask()">Add</button>
+        <button onclick="clearAll()">Clear All</button>
+
+        <br><br>
+
+        <input type="text" id="searchInput" placeholder="Search..." onkeyup="filterTasks()">
+
+        <br><br>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="NameList"><tr>
+            <td>uhweeg3yuwq</td>
+            <td>23</td>
+            <td>wjdfnalkmkq</td>
+            <td>
+                <button onclick="removeTask(0)">X</button>
+            </td>
+        </tr><tr>
+            <td>dfdgd</td>
+            <td>32</td>
+            <td>efgdd</td>
+            <td>
+                <button onclick="removeTask(1)">X</button>
+            </td>
+        </tr><tr>
+            <td>sdfdf</td>
+            <td>23</td>
+            <td>dfgfc</td>
+            <td>
+                <button onclick="removeTask(2)">X</button>
+            </td>
+        </tr><tr>
+            <td>iqsij</td>
+            <td>526</td>
+            <td>hnygvrthfb</td>
+            <td>
+                <button onclick="removeTask(3)">X</button>
+            </td>
+        </tr><tr>
+            <td>cvc</td>
+            <td>23</td>
+            <td>fddgd@fvgthy</td>
+            <td>
+                <button onclick="removeTask(4)">X</button>
+            </td>
+        </tr><tr>
+            <td>ewhbw</td>
+            <td>34</td>
+            <td>qsdjqbn@gmail.com</td>
+            <td>
+                <button onclick="removeTask(5)">X</button>
+            </td>
+        </tr><tr>
+            <td>iqsij</td>
+            <td>23</td>
+            <td>scsdna@gmail.com</td>
+            <td>
+                <button onclick="removeTask(6)">X</button>
+            </td>
+        </tr><tr>
+            <td>sndq</td>
+            <td>34</td>
+            <td>djenbdw@gmail.com</td>
+            <td>
+                <button onclick="removeTask(7)">X</button>
+            </td>
+        </tr></tbody>
+    
+    </table>
+    <script src="./Task Manager_files/list.js.download"></script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</div></body></html>
